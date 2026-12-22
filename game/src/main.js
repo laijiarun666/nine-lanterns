@@ -444,11 +444,12 @@ function applyShotPreset(n) {
   if (n === '1') {
     S.room = 'hall'; S.inv = ['hook', 'smallkey']; S.selected = 'smallkey';
     S.solved = { drain: true }; S.clues = ['gate'];
-    S.keepsakes = ['k1'];
+    S.keepsakes = ['k1']; S.elapsedBefore = 252000; S.hintsTaken = 0;
   } else if (n === '2') {
     S.room = 'study'; S.visited = ['hall', 'study'];
     S.inv = ['hook', 'smallkey', 'wick']; S.solved = { drain: true, studydoor: true, books: true, abacus: true };
     S.clues = ['gate', 'poem', 'ledger']; S.blueprints = 2;
+    S.elapsedBefore = 697000; S.hintsTaken = 1;
     openModal('dial', { values: [9, 3, 4] });
   } else if (n === '3') {
     S.room = 'shrine';
@@ -459,7 +460,7 @@ function applyShotPreset(n) {
     S.flags.tabletOrder = TABLET_ORDER;
     S.clues = ['gate', 'poem', 'ledger', 'prescription', 'genealogy', 'bellchart'];
     S.keepsakes = ['k1', 'k3', 'k5', 'k6', 'k7'];
-    S.blueprints = 3;
+    S.blueprints = 3; S.elapsedBefore = 1385000; S.hintsTaken = 2;
   } else if (n === '4') {
     S.room = 'courtyard';
     S.visited = ROOMS.map((r) => r.id);
@@ -470,7 +471,7 @@ function applyShotPreset(n) {
       tablets: true, bells: true, pulley: true, river: true, lanterns: true };
     S.flags.workshopOpen = true; S.flags.craneTaken = true;
     S.keepsakes = KEEPSAKES.slice(0, 10).map((k) => k.id);
-    S.blueprints = 4;
+    S.blueprints = 4; S.elapsedBefore = 1908000; S.hintsTaken = 3;
     S.clues = ['gate', 'poem', 'ledger', 'prescription', 'stitchmap', 'genealogy', 'bellchart', 'gateweight', 'lanternorder'];
   }
 }

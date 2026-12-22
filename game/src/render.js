@@ -198,18 +198,52 @@ function paintHall(c, now) {
   c.strokeStyle = '#c9a24d'; c.lineWidth = 2; rr(c, 520, 78, 240, 40, 5); c.stroke();
   text(c, '三鎖 · 一鑰 · 九燈', 640, 99, 24, '#e8c584', 'center', '700');
   hit(520, 78, 240, 40, 'plaque', 'Read the gate plaque');
-  // umbrella stand + coat stand
-  c.fillStyle = '#24303c'; rr(c, 120, 430, 90, 120, 8); c.fill();
-  for (let i = 0; i < 3; i++) {
-    c.strokeStyle = ['#7a3b2e', '#33526b', '#4a6741'][i]; c.lineWidth = 7;
-    c.beginPath(); c.moveTo(140 + i * 26, 440); c.lineTo(128 + i * 30, 330); c.stroke();
+  // porcelain umbrella stand: folded oil-paper umbrellas with curved handles
+  const umb = [['#8a3b2e', 138, 322], ['#33526b', 166, 306], ['#4a6741', 194, 330]];
+  for (const [col, ux, uy] of umb) {
+    c.fillStyle = col;
+    c.beginPath(); c.moveTo(ux, uy); c.quadraticCurveTo(ux + 17, uy + 58, ux + 8, uy + 122);
+    c.quadraticCurveTo(ux, uy + 132, ux - 8, uy + 122);
+    c.quadraticCurveTo(ux - 17, uy + 58, ux, uy); c.fill();
+    c.strokeStyle = 'rgba(240,225,190,.45)'; c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(ux, uy + 6); c.lineTo(ux, uy + 124); c.stroke();
+    c.strokeStyle = '#c9a24d'; c.lineWidth = 4;
+    c.beginPath(); c.arc(ux + 7, uy - 8, 8, Math.PI * 0.9, Math.PI * 2.15); c.stroke();
   }
-  hit(105, 320, 120, 235, 'umbrellas', 'Umbrella stand');
-  c.strokeStyle = '#2a1a0a'; c.lineWidth = 9;
-  c.beginPath(); c.moveTo(1120, 550); c.lineTo(1120, 300); c.stroke();
-  c.fillStyle = '#4a3a5e'; rr(c, 1082, 330, 76, 130, 18); c.fill();
-  text(c, '衣', 1120, 390, 30, 'rgba(240,225,255,.7)', 'center', '700');
-  hit(1070, 300, 110, 255, 'coat', 'Grandfather\'s coat');
+  const ug = c.createLinearGradient(118, 430, 214, 430);
+  ug.addColorStop(0, '#1d2c3a'); ug.addColorStop(0.45, '#3d5a74'); ug.addColorStop(1, '#16222e');
+  c.fillStyle = ug; rr(c, 118, 432, 96, 118, 10); c.fill();
+  c.strokeStyle = '#c9a24d'; c.lineWidth = 2.5; rr(c, 118, 432, 96, 118, 10); c.stroke();
+  c.fillStyle = 'rgba(232,197,132,.85)';
+  for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(136 + i * 20, 492, 5, 0, 7); c.fill(); }
+  text(c, '傘', 166, 468, 24, 'rgba(242,228,196,.9)', 'center', '700');
+  hit(105, 295, 120, 260, 'umbrellas', 'Umbrella stand');
+  // coat stand: turned-wood pole, brass hooks, hat, scarf and grandfather's coat
+  c.strokeStyle = '#241408'; c.lineWidth = 10;
+  c.beginPath(); c.moveTo(1120, 552); c.lineTo(1120, 296); c.stroke();
+  c.strokeStyle = '#c9a24d'; c.lineWidth = 4;
+  for (const dir of [-1, 1]) {
+    c.beginPath(); c.moveTo(1120, 312);
+    c.quadraticCurveTo(1120 + dir * 34, 300, 1120 + dir * 38, 322); c.stroke();
+  }
+  c.fillStyle = '#2e2118';
+  c.beginPath(); c.ellipse(1084, 318, 34, 9, -0.12, 0, 7); c.fill();
+  rr(c, 1062, 288, 44, 30, 8); c.fill();
+  const cg = c.createLinearGradient(1078, 330, 1162, 330);
+  cg.addColorStop(0, '#3a2c4e'); cg.addColorStop(0.5, '#5a4878'); cg.addColorStop(1, '#2e2240');
+  c.fillStyle = cg;
+  c.beginPath();
+  c.moveTo(1096, 336); c.quadraticCurveTo(1120, 324, 1144, 336);
+  c.lineTo(1158, 382); c.lineTo(1148, 388); c.lineTo(1152, 478);
+  c.quadraticCurveTo(1120, 490, 1088, 478); c.lineTo(1092, 388);
+  c.lineTo(1082, 382); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(20,12,28,.65)'; c.lineWidth = 2.5;
+  c.beginPath(); c.moveTo(1120, 342); c.lineTo(1120, 480); c.stroke();
+  c.fillStyle = '#d9b45b';
+  for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(1120, 372 + i * 28, 4, 0, 7); c.fill(); }
+  c.strokeStyle = '#9c3a34'; c.lineWidth = 9;
+  c.beginPath(); c.moveTo(1102, 330); c.quadraticCurveTo(1114, 392, 1106, 440); c.stroke();
+  hit(1060, 282, 122, 275, 'coat', 'Grandfather\'s coat');
   // drain grate in the floor
   c.fillStyle = '#10151c'; c.beginPath(); c.ellipse(640, 590, 120, 30, 0, 0, 7); c.fill();
   c.strokeStyle = '#5a6a7a'; c.lineWidth = 4;
@@ -435,7 +469,18 @@ function paintShrine(c, now) {
   names.forEach((name, i) => {
     const tx = 400 + i * 112;
     const correct = S.solved.tablets;
-    c.fillStyle = correct ? '#5a4630' : '#43301c'; rr(c, tx, 330, 84, 142, 8); c.fill();
+    const tg = c.createLinearGradient(tx, 330, tx + 84, 330);
+    tg.addColorStop(0, correct ? '#4a3822' : '#382716');
+    tg.addColorStop(0.5, correct ? '#6b5133' : '#523a20');
+    tg.addColorStop(1, correct ? '#42301c' : '#2e2010');
+    c.fillStyle = tg; rr(c, tx, 330, 84, 142, 8); c.fill();
+    c.strokeStyle = 'rgba(30,18,6,.5)'; c.lineWidth = 1.4;
+    for (let gline = 0; gline < 4; gline++) {
+      c.beginPath(); c.moveTo(tx + 12 + gline * 19, 338);
+      c.bezierCurveTo(tx + 8 + gline * 19, 380, tx + 17 + gline * 19, 420, tx + 12 + gline * 19, 464);
+      c.stroke();
+    }
+    c.fillStyle = '#2a1a0a'; rr(c, tx - 4, 464, 92, 12, 4); c.fill();
     c.strokeStyle = '#c9a24d'; c.lineWidth = 2.5; rr(c, tx, 330, 84, 142, 8); c.stroke();
     text(c, name.split(' ')[1], tx + 42, 378, 25, '#f2e4c4', 'center', '700');
     text(c, '沈', tx + 42, 420, 21, 'rgba(232,197,132,.8)', 'center', '700');
@@ -444,11 +489,24 @@ function paintShrine(c, now) {
   text(c, S.solved.tablets ? 'five generations in order ✓' : 'five generations, out of order', 640, 305, 19, '#ffe2a8', 'center');
   // incense burner with smoke
   c.fillStyle = '#6e5226'; c.beginPath(); c.ellipse(640, 500, 58, 26, 0, 0, 7); c.fill();
-  c.strokeStyle = 'rgba(235,230,220,.65)'; c.lineWidth = 3;
-  for (let i = 0; i < 3; i++) {
-    c.beginPath(); c.moveTo(615 + i * 25, 492);
-    c.bezierCurveTo(600 + i * 25, 440, 645 + i * 20, 410, 625 + i * 25, 355 - ((now / 30 + i * 20) % 26));
-    c.stroke();
+  for (let layer = 0; layer < 3; layer++) {
+    c.strokeStyle = `rgba(235,230,220,${0.16 + layer * 0.2})`;
+    c.lineWidth = 9 - layer * 3;
+    for (let i = 0; i < 3; i++) {
+      const sway = Math.sin(now / 900 + i * 1.7 + layer) * 10;
+      c.beginPath(); c.moveTo(615 + i * 25, 492);
+      c.bezierCurveTo(598 + i * 25 + sway, 442, 648 + i * 20 - sway, 408,
+        624 + i * 25 + sway, 352 - ((now / 30 + i * 20) % 26));
+      c.stroke();
+    }
+  }
+  // paired red candles flanking the burner
+  for (const cx of [548, 732]) {
+    c.fillStyle = '#8a2a24'; rr(c, cx - 9, 452, 18, 44, 4); c.fill();
+    const flick = Math.sin(now / 90 + cx) * 2;
+    glow(c, cx + flick, 440, 30, 'rgba(255,190,90,0.95)', 0.75);
+    c.fillStyle = '#ffd98a';
+    c.beginPath(); c.ellipse(cx + flick, 442, 5, 10, 0, 0, 7); c.fill();
   }
   hit(575, 465, 130, 60, 'incense', 'Incense burner');
   paintScroll(c, 90, 300, 86, 240, '伯安祿梅濤', '族譜');
