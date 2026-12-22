@@ -1,4 +1,4 @@
-# NINE LANTERNS — 9 rooms, 16 puzzles, 12 keepsakes, 8 medals, 3 endings, before the last lantern drowns in the rain
+# NINE LANTERNS — 9 rooms, 18 puzzles, 12 keepsakes, 10 medals, 3 endings, before the last lantern drowns in the rain
 
 [![make.fun](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
 [![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/laijiarun666/nine-lanterns/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
@@ -34,7 +34,7 @@ and the house will tell you how it thinks.
    blueprint scraps and bring grandfather's jade seal. The clockwork crane
    is still bowing in there.
 
-## The puzzles — 16, all solvable from clues in the house
+## The puzzles — 18, all solvable from clues in the house
 
 Magnet fishing in a drain · a locked study door · book-spine order from a
 poem · abacus arithmetic · a three-number dial safe · drawer 37 of a
@@ -42,7 +42,9 @@ hundred · steelyard doses (5, 3, 7 qian from 1-2-4-8 weights) · aiming
 moonlight with a bronze mirror · finishing the stitch · waking the stove
 with bellows · steam melting wax · ordering five generations · ringing
 3-1-4-2-5 on chime bells · balancing 90 jin of barrels · winding a plank
-bridge over the dark river · lighting nine lanterns in building order.
+bridge over the dark river · lighting nine lanterns in building order. Two optional side puzzles for the
+thorough: tapping the five cellar vintages oldest first, and winding the
+workshop gear wall in building order.
 
 ## Systems
 
@@ -50,8 +52,10 @@ bridge over the dark river · lighting nine lanterns in building order.
   makes a magnet hook, oil + wick makes a lantern-ready flame.
 - **Clue notebook** — every plaque, poem, ledger, prescription and scroll you
   read is kept for re-reading (C). The map (M) walks you between found rooms.
+- **House ledger** (L) — per-room puzzle/lantern progress, score and time,
+  a debrief page for the whole night.
 - **Tiered hints** — nudge, method, answer; each tier costs 35 points (H).
-- **12 keepsakes** glinting in corners, **8 medals** (first lock to Keeper of
+- **12 keepsakes** glinting in corners, **10 medals** (first lock to Keeper of
   Nine Lights), autosave with Continue, and a scored settlement with rank
   from Rain-soaked Guest to Keeper of Nine Lights.
 - **3 endings** — slip out into the rain, leave with the clockwork crane, or
@@ -62,7 +66,7 @@ bridge over the dark river · lighting nine lanterns in building order.
 ## Controls
 
 Mouse to search and click · click an inventory item then its target ·
-1–9 select item · M map · C clues · H hint · ←/→ walk between found rooms ·
+1–9 select item · M map · C clues · L ledger · H hint · ←/→ walk between found rooms ·
 Esc closes panels.
 
 ## Run it

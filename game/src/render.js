@@ -51,8 +51,34 @@ function paintShell(c, meta, now) {
   c.fillStyle = '#120c07';
   for (let i = 0; i < 5; i++) c.fillRect(0, 52 + i * 4, W, 3);
   for (const bx of [90, 430, 770, 1110]) c.fillRect(bx, 44, 26, 120);
-  // rain sheen pooling on the floor
+  // wall panelling: recessed timber frames catching lantern light
+  c.strokeStyle = 'rgba(232,197,132,.13)'; c.lineWidth = 2;
+  for (let i = 0; i < 6; i++) {
+    c.strokeRect(36 + i * 208, 92, 176, 348);
+    c.strokeStyle = 'rgba(0,0,0,.35)'; c.strokeRect(44 + i * 208, 100, 160, 332);
+    c.strokeStyle = 'rgba(232,197,132,.13)';
+  }
+  // timber posts with grain
+  for (const px of [196, 556, 916]) {
+    const pg = c.createLinearGradient(px, 0, px + 30, 0);
+    pg.addColorStop(0, '#1c1108'); pg.addColorStop(0.5, '#33200f'); pg.addColorStop(1, '#160d05');
+    c.fillStyle = pg; c.fillRect(px, 44, 30, 432);
+    c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = 1.2;
+    for (let gline = 0; gline < 3; gline++) {
+      c.beginPath(); c.moveTo(px + 7 + gline * 8, 52);
+      c.bezierCurveTo(px + 4 + gline * 8, 200, px + 11 + gline * 8, 330, px + 7 + gline * 8, 468);
+      c.stroke();
+    }
+  }
+  // warm light pooling + lantern reflections streaking the wet floorboards
   glow(c, 640, 620, 520, 'rgba(120,160,220,0.20)', 0.5 + lanternGlow() * 0.3);
+  for (const rx of [330, 640, 950]) {
+    const rg = c.createLinearGradient(0, 486, 0, 646);
+    rg.addColorStop(0, 'rgba(255,176,66,.20)'); rg.addColorStop(1, 'rgba(255,176,66,0)');
+    c.fillStyle = rg;
+    c.beginPath(); c.moveTo(rx - 16, 486); c.lineTo(rx + 16, 486);
+    c.lineTo(rx + 44, 646); c.lineTo(rx - 44, 646); c.closePath(); c.fill();
+  }
   void now;
 }
 
@@ -541,15 +567,22 @@ function paintCellar(c, now) {
   c.strokeStyle = 'rgba(140,170,200,.25)'; c.lineWidth = 3;
   for (const ax of [80, 440, 800]) { rr(c, ax, 90, 300, 420, 140); c.stroke(); }
   paintLantern(c, 640, 180, 0.9, true, '窖', now);
-  // wine jars row
+  // wine jars row: five vintages, chalk years on the clay
+  const YEARS = [1966, 1958, 1979, 1962, 1971];
   for (let i = 0; i < 5; i++) {
     const jx = 150 + i * 105;
+    const tapped = (S.flags.vintageSeq || []).includes(i);
     c.fillStyle = ['#4a3626', '#54402c', '#42301f'][i % 3];
     c.beginPath(); c.ellipse(jx, 460, 46, 62, 0, 0, 7); c.fill();
-    c.fillStyle = '#c33d2e'; c.fillRect(jx - 17, 432, 34, 30);
-    text(c, '酒', jx, 448, 20, '#ffe9d9', 'center', '700');
+    c.strokeStyle = tapped ? '#ffd977' : 'rgba(0,0,0,.4)'; c.lineWidth = tapped ? 3 : 1.5;
+    c.beginPath(); c.ellipse(jx, 460, 46, 62, 0, 0, 7); c.stroke();
+    c.fillStyle = '#c33d2e'; c.fillRect(jx - 17, 420, 34, 30);
+    text(c, '酒', jx, 436, 20, '#ffe9d9', 'center', '700');
+    text(c, String(YEARS[i]), jx, 486, 19, tapped ? '#ffd977' : '#e8dcc2', 'center', '700');
+    hit(jx - 50, 390, 100, 140, `vintage:${i}`, `Wine jar, ${YEARS[i]} — tap oldest first`);
   }
-  hit(95, 390, 540, 140, 'winejars', 'Sealed wine jars');
+  text(c, S.solved.vintages ? 'five vintages in order ✓' : '窖藏 five vintages — oldest first',
+    360, 368, 18, '#bfe0dc', 'center', '700');
   // pulley gate + barrels
   c.fillStyle = '#2c343e'; rr(c, 760, 240, 200, 300, 8); c.fill();
   c.strokeStyle = '#7a8a9a'; c.lineWidth = 5;
@@ -648,8 +681,14 @@ function paintWorkshop(c, now) {
     c.beginPath(); c.arc(0, 0, gr, 0, 7); c.fill();
     c.fillStyle = '#17110c'; c.beginPath(); c.arc(0, 0, gr * 0.34, 0, 7); c.fill();
     c.restore();
+    const wound = (S.flags.gearSeq || []).includes(i);
+    if (wound) glow(c, gx, gy, gr + 26, 'rgba(255,200,90,0.9)', 0.5);
+    text(c, ROOMS[i].cn[0], gx, gy + 1, 26, wound ? '#ffd977' : '#e8dcc2', 'center', '700');
+    hit(gx - gr - 14, gy - gr - 14, (gr + 14) * 2, (gr + 14) * 2,
+      `gear:${i}`, `${ROOMS[i].name} gear — wind in building order`);
   }
-  hit(360, 120, 560, 440, 'gears', 'A wall of turning gears');
+  text(c, S.solved.gears ? 'nine gears turning as one ✓' : '齒輪 nine gears — wind them as the house was built',
+    640, 108, 18, '#d9c8ff', 'center', '700');
   paintTable(c, 430, 520, 420);
   // the clockwork crane
   if (!S.flags.craneTaken) {
@@ -661,7 +700,7 @@ function paintWorkshop(c, now) {
     c.beginPath(); c.moveTo(618, 502); c.lineTo(612, 532); c.moveTo(652, 504); c.lineTo(656, 532); c.stroke();
     c.fillStyle = '#c33d2e'; c.beginPath(); c.arc(738, 420, 9, 0, 7); c.fill();
     text(c, '鶴 the clockwork crane', 640, 566, 19, '#ffe2a8', 'center', '700');
-    hit(560, 400, 230, 150, 'crane', 'Take the clockwork crane');
+    hit(672, 398, 150, 120, 'crane', 'Take the clockwork crane');
   }
   paintShelf(c, 60, 300, 230, 240, 3, 11);
   hit(60, 300, 230, 240, 'workbench', 'Workbench of half-built wonders');
@@ -688,12 +727,13 @@ function paintTopBar(c) {
   c.fillStyle = '#c9a24d'; c.fillRect(0, 43, W, 1.5);
   const meta = roomMeta(S.room);
   text(c, `🏮 ${meta.name} ${meta.cn}`, 18, 23, 19, '#f2e4c4', 'left', '700');
-  text(c, `puzzles ${solvedCount()}/16 · keepsakes ${S.keepsakes.length}/12 · blueprints ${S.blueprints}/4`,
+  text(c, `puzzles ${solvedCount()}/18 · keepsakes ${S.keepsakes.length}/12 · blueprints ${S.blueprints}/4`,
     330, 23, 16, '#cbbd9c');
-  text(c, `⏳ ${fmtTime(elapsedMs())}`, 852, 23, 17, '#e8dcc2', 'center');
-  const buttons = [['map', '🗺 Map', 62], ['clues', '📓 Clues', 68], ['hint', '💡 Hint', 62],
-    ['medals', '🏅 Medals', 76], ['sound', S.muted ? '🔇' : '🔊', 40], ['save', '💾', 40]];
-  let bx = 898;
+  text(c, `⏳ ${fmtTime(elapsedMs())}`, 758, 23, 17, '#e8dcc2', 'center');
+  const buttons = [['map', '🗺 Map', 58], ['clues', '📓 Clues', 64], ['ledger', '📒 Ledger', 72],
+    ['hint', '💡 Hint', 58], ['medals', '🏅 Medals', 72],
+    ['sound', S.muted ? '🔇' : '🔊', 38], ['save', '💾', 38]];
+  let bx = 812;
   buttons.forEach(([id, label, bw]) => {
     const x = bx; bx += bw + 6;
     c.fillStyle = 'rgba(60,44,22,.9)'; rr(c, x, 7, bw, 30, 7); c.fill();
@@ -753,6 +793,25 @@ function paintRainOverlay(c, now) {
     const y = (drop.y + now * drop.v / 16) % H;
     c.beginPath(); c.moveTo(drop.x, y); c.lineTo(drop.x - 4, y + 15); c.stroke();
   }
+  // dust motes drifting in the lantern light
+  c.fillStyle = 'rgba(255,226,168,.5)';
+  for (let i = 0; i < 46; i++) {
+    const dx = (i * 173 + Math.sin(now / 1600 + i) * 26 + W) % W;
+    const dy = 90 + ((i * 97 + now * 0.012) % 520);
+    c.globalAlpha = 0.10 + (i % 5) * 0.05;
+    c.beginPath(); c.arc(dx, dy, 1.6, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+  // foreground door-frame pillars: the camera stands in the doorway
+  for (const side of [0, 1]) {
+    const fx = side ? W - 34 : 0;
+    const fg2 = c.createLinearGradient(fx, 0, fx + 34, 0);
+    if (side) { fg2.addColorStop(0, 'rgba(8,5,3,0)'); fg2.addColorStop(1, 'rgba(8,5,3,.92)'); }
+    else { fg2.addColorStop(0, 'rgba(8,5,3,.92)'); fg2.addColorStop(1, 'rgba(8,5,3,0)'); }
+    c.fillStyle = fg2; c.fillRect(fx, 44, 34, 604);
+    c.fillStyle = 'rgba(255,190,100,.20)';
+    c.fillRect(side ? W - 36 : 34, 44, 2, 604);
+  }
   const vig = c.createRadialGradient(640, 360, 330, 640, 360, 820);
   vig.addColorStop(0, 'rgba(0,0,0,0)');
   vig.addColorStop(1, `rgba(2,3,8,${0.62 - lanternGlow() * 0.22})`);
@@ -769,7 +828,7 @@ function paintTitle(c, now, hasSave) {
   paintLantern(c, 980, 250, 1.5, true, '燈', now + 400);
   text(c, 'NINE LANTERNS', 640, 205, 84, '#ffe9b8', 'center', '700');
   text(c, '九 燈 · an escape in the rain', 640, 268, 30, '#e8c584', 'center');
-  text(c, '9 rooms · 16 puzzles · 12 keepsakes · 8 medals · 3 endings', 640, 322, 24, '#f2e4c4', 'center');
+  text(c, '9 rooms · 18 puzzles · 12 keepsakes · 10 medals · 3 endings', 640, 322, 24, '#f2e4c4', 'center');
   text(c, 'Grandfather\'s house has locked you in. Relight it before the last lantern drowns.', 640, 360, 20, '#cbbd9c', 'center');
   const opts = hasSave
     ? [['continue', '▶  Continue the night'], ['new', '☔  Start a new night']]
@@ -781,7 +840,7 @@ function paintTitle(c, now, hasSave) {
     text(c, label, 640, y + 30, 24, '#ffe9b8', 'center', '700');
     hit(470, y, 340, 58, `title:${id}`, label, 'ui');
   });
-  text(c, 'Mouse to search · click an item, then its target · M map · C clues · H hint · 1–9 select item',
+  text(c, 'Mouse to search · click an item, then its target · M map · C clues · L ledger · H hint · 1–9 select',
     640, 640, 17, '#a99a7c', 'center');
   paintRainOverlay(c, now);
 }
@@ -800,7 +859,7 @@ function paintEnding(c, now, score, rank, medals) {
   text(c, title, 640, 150, 58, '#ffe9b8', 'center', '700');
   text(c, body, 640, 212, 20, '#e8dcc2', 'center');
   const lines = [
-    `Puzzles solved  ${solvedCount()} / 16`,
+    `Puzzles solved  ${solvedCount()} / 18`,
     `Keepsakes  ${S.keepsakes.length} / 12      Clues read  ${S.clues.length}`,
     `Lanterns lit  ${S.litLanterns.length} / 9      Hints taken  ${S.hintsTaken}`,
     `Time  ${fmtTime(elapsedMs())}      Score  ${score}`,
@@ -808,7 +867,7 @@ function paintEnding(c, now, score, rank, medals) {
   ];
   lines.forEach((line, i) => text(c, line, 640, 282 + i * 42, 23, '#f2e4c4', 'center'));
   const earned = Object.entries(medals).filter(([, v]) => v).map(([k]) => k);
-  text(c, `🏅 medals earned: ${earned.length} / 8`, 640, 512, 21, '#ffd977', 'center', '700');
+  text(c, `🏅 medals earned: ${earned.length} / 10`, 640, 512, 21, '#ffd977', 'center', '700');
   c.fillStyle = 'rgba(70,48,18,.94)'; rr(c, 490, 556, 300, 56, 14); c.fill();
   c.strokeStyle = '#ffd977'; c.lineWidth = 2.4; rr(c, 490, 556, 300, 56, 14); c.stroke();
   text(c, '☔  Play another night', 640, 585, 23, '#ffe9b8', 'center', '700');

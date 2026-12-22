@@ -33,7 +33,7 @@ export const ITEMS = {
   blueprint: { name:'Blueprint Scrap',icon:'▦', blurb:'One quarter of a mechanism drawing.' },
 };
 
-// Sixteen solvable puzzles. hints escalate: nudge, method, answer.
+// Eighteen solvable puzzles (two are optional side puzzles). hints escalate: nudge, method, answer.
 export const PUZZLES = [
   { id:'drain', room:'hall', title:'The Drain Grate',
     hints:['Something glints below the grate, out of finger reach.',
@@ -95,6 +95,14 @@ export const PUZZLES = [
     hints:['Black water, one loose plank, and a crank socket in the wall.',
            'The crank winds the plank bridge across — if you brought one.',
            'Select the Iron Crank, click the socket, then cross the plank.'] },
+  { id:'vintages', room:'cellar', title:'The Five Vintages',
+    hints:['Five sealed jars, five years chalked on the clay. The cellar likes order.',
+           'Tap the jars oldest first, as grandfather cellared them.',
+           'Years run 1966, 1958, 1979, 1962, 1971 — tap 1958, 1962, 1966, 1971, 1979.'] },
+  { id:'gears', room:'workshop', title:'The Gear Wall',
+    hints:['Nine gears, one for every room, each stamped with its room glyph.',
+           'Wind them as the house was built — the same order as the lanterns.',
+           'Tap: Gate, Study, Apothecary, Loft, Kitchen, Shrine, Cellar, Courtyard, Workshop.'] },
   { id:'lanterns', room:'courtyard', title:'Nine Lanterns',
     hints:['Nine lanterns, nine rooms, one order the house remembers.',
            'Light them as the house was built: hall first, workshop last.',
@@ -113,7 +121,7 @@ export const KEEPSAKES = [
   { id:'k9', room:'cellar', x:240, y:560, name:'Cork from 1962' },
   { id:'k10', room:'cellar', x:1040, y:330, name:'Iron Wine Ladle' },
   { id:'k11', room:'courtyard', x:150, y:140, name:'Roof Tile Cat' },
-  { id:'k12', room:'workshop', x:640, y:500, name:'First Gear He Ever Cut' },
+  { id:'k12', room:'workshop', x:905, y:580, name:'First Gear He Ever Cut' },
 ];
 
 export const MEDALS = [
@@ -125,6 +133,8 @@ export const MEDALS = [
   { id:'swift', name:'Before the Rain Stops', how:'Finish inside twenty minutes' },
   { id:'workshop', name:'The Ninth Room', how:'Open the hidden workshop' },
   { id:'ninelight', name:'Keeper of Nine Lights', how:'Light all nine lanterns' },
+  { id:'cellarmaster', name:'Cellar Master', how:'Tap the five vintages oldest first' },
+  { id:'gearkeeper', name:'Gear Keeper', how:'Wind the nine gears in building order' },
 ];
 
 export const CLUE_TEXT = {
@@ -138,4 +148,6 @@ export const CLUE_TEXT = {
   gateweight:'Chalk on the cellar wall: "Gate: 90 jin. Barrels marked true. Trust arithmetic."',
   lanternorder:'Roof beam carving: "Light the house as it was built, hall to workshop, or not at all."',
   blueprintnote:'Blueprint scraps together show a door behind the study bookshelf, sealed with a jade stamp.',
+  vintages:'Chalk by the jars: "Oldest first, or the wine sulks. 1958 was the year of the flood."',
+  gearwall:'Scratched under the gear wall: "Wind them as the house was built, gate to workshop."',
 };

@@ -187,6 +187,36 @@ function clickHotspot(id) {
     } else say(`Note ${seq.length} of 5 rings true.`);
     saveGame(); return;
   }
+  if (kind === 'vintage') {
+    const i = Number(arg);
+    const YEARS = [1966, 1958, 1979, 1962, 1971];
+    if (S.solved.vintages) { say(`The ${YEARS[i]} rests in its place in the row.`); return; }
+    const order = [1, 3, 0, 4, 2]; // 1958, 1962, 1966, 1971, 1979
+    S.flags.vintageSeq = [...(S.flags.vintageSeq || []), i];
+    const seq = S.flags.vintageSeq;
+    if (order[seq.length - 1] !== i) {
+      S.flags.vintageSeq = []; failSound();
+      say('A dull thunk. The wine sulks — oldest first, as grandfather cellared them.');
+    } else if (seq.length === 5) {
+      solvePuzzle('vintages'); unlockSound(); learnClue('vintages');
+      say('1958 to 1979, oldest first. Behind the last jar: grandfather\'s tasting cup, still warm. 🍶');
+    } else { clickSound(); say(`${YEARS[i]} rings true (${seq.length}/5).`); }
+    saveGame(); return;
+  }
+  if (kind === 'gear') {
+    const i = Number(arg);
+    if (S.solved.gears) { say('Nine gears, one heartbeat. The house approves.'); return; }
+    S.flags.gearSeq = [...(S.flags.gearSeq || []), i];
+    const seq = S.flags.gearSeq;
+    if (seq.length - 1 !== i) {
+      S.flags.gearSeq = []; failSound();
+      say('The wall shudders and stills. Wind them as the house was built, gate first.');
+    } else if (seq.length === 9) {
+      solvePuzzle('gears'); unlockSound(); learnClue('gearwall');
+      say('Gate to workshop, nine gears catch one after another — the whole house hums. ⚙');
+    } else { clickSound(); say(`${ROOMS[i].name} gear catches (${seq.length}/9).`); }
+    saveGame(); return;
+  }
   if (kind === 'lantern') {
     const roomId = arg;
     if (S.litLanterns.includes(roomId)) { say('That lantern burns steady against the rain.'); return; }
@@ -316,7 +346,7 @@ function clickHotspot(id) {
       say(S.solved.tablets ? 'In the ash, a character: 燈 — lantern. The house is listening.'
         : 'Smoke curls sideways, unsettled, like the tablets.'); break;
     case 'winejars':
-      say('Wine older than you, sealed with red cloth. Grandfather\'s patience, bottled.'); break;
+      learnClue('vintages'); say('Chalk: "Oldest first, or the wine sulks." 📓'); break;
     case 'gateweight':
       learnClue('gateweight'); clickSound();
       say('Chalk: "Gate: 90 jin. Barrels marked true. Trust arithmetic." 📓'); break;
@@ -342,7 +372,7 @@ function clickHotspot(id) {
       learnClue('lanternorder'); clickSound();
       say('Beam carving: "Light the house as it was built, hall to workshop, or not at all." 📓'); break;
     case 'gears':
-      say('Nine gears, one for every room, all turning at the speed of rain.'); break;
+      learnClue('gearwall'); say('Scratched below: "Wind them as the house was built." 📓'); break;
     case 'workbench':
       say('Half-built wonders: a tea-pouring arm, a self-rocking cradle, a smaller house.'); break;
     case 'workshopnote':
@@ -363,6 +393,7 @@ function clickUi(id) {
   ensureAudio(S.muted);
   if (id === 'ui:map') openModal('map');
   else if (id === 'ui:clues') openModal('clues');
+  else if (id === 'ui:ledger') openModal('ledger');
   else if (id === 'ui:medals') openModal('medals');
   else if (id === 'ui:hint') {
     const puzzle = currentRoomPuzzle();
@@ -422,6 +453,7 @@ window.addEventListener('keydown', (event) => {
   if (key === 'escape') closeModal();
   else if (key === 'm') openModal('map');
   else if (key === 'c') openModal('clues');
+  else if (key === 'l') openModal('ledger');
   else if (key === 'h') {
     const puzzle = currentRoomPuzzle();
     openModal('hint', { puzzleId: puzzle ? puzzle.id : null });
@@ -468,7 +500,7 @@ function applyShotPreset(n) {
     S.litLanterns = ROOMS.map((r) => r.id);
     S.solved = { drain: true, studydoor: true, books: true, abacus: true, safe: true,
       drawers: true, scale: true, mirror: true, stitch: true, stove: true, steam: true,
-      tablets: true, bells: true, pulley: true, river: true, lanterns: true };
+      tablets: true, bells: true, pulley: true, river: true, vintages: true, gears: true, lanterns: true };
     S.flags.workshopOpen = true; S.flags.craneTaken = true;
     S.keepsakes = KEEPSAKES.slice(0, 10).map((k) => k.id);
     S.blueprints = 4; S.elapsedBefore = 1908000; S.hintsTaken = 3;

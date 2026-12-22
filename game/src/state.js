@@ -105,6 +105,8 @@ export function earnedMedals() {
     swift: S.ending !== null && mins <= 20,
     workshop: !!S.flags.workshopOpen,
     ninelight: S.litLanterns.length >= 9,
+    cellarmaster: !!S.solved.vintages,
+    gearkeeper: !!S.solved.gears,
   };
 }
 

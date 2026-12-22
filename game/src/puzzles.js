@@ -1,7 +1,7 @@
 // Modal puzzles and panels: dial safe, abacus, steelyard, barrels,
 // plus notebook, map, tiered hints, medals and the final choice.
 import { PUZZLES, CLUE_TEXT, MEDALS, ROOMS } from './data.js';
-import { S, say, give, solvePuzzle, saveGame, earnedMedals } from './state.js';
+import { S, say, give, solvePuzzle, saveGame, earnedMedals, solvedCount, finalScore, elapsedMs } from './state.js';
 import { clickSound, unlockSound, failSound, pickupSound } from './audio.js';
 
 export function openModal(kind, extra = {}) {
@@ -113,6 +113,25 @@ export function drawModal(c, hit, helpers) {
       if (S.litLanterns.includes(room.id)) text(c, '🏮 lit', x + 94, y + 96, 13, '#ffd977', 'center');
       if (known) hit(x, y, 188, 108, `map:${room.id}`, room.name, 'modal');
     });
+  } else if (m.kind === 'ledger') {
+    panel(c, helpers, '📒 The House Ledger', 'Every room, every lock, one long night — grandfather kept books like this.');
+    ROOMS.forEach((room, i) => {
+      const x = 345 + (i % 3) * 205, y = 218 + Math.floor(i / 3) * 104;
+      const roomPuzzles = PUZZLES.filter((p) => p.room === room.id);
+      const done = roomPuzzles.filter((p) => S.solved[p.id]).length;
+      const known = S.visited.includes(room.id);
+      c.fillStyle = known ? '#3d2c14' : '#211a12'; rr(c, x, y, 188, 92, 12); c.fill();
+      c.strokeStyle = 'rgba(201,162,77,.6)'; c.lineWidth = 2; rr(c, x, y, 188, 92, 12); c.stroke();
+      text(c, known ? `${room.cn} ${room.name}` : '？ unfound', x + 94, y + 24, 15.5,
+        known ? '#ffe2a8' : '#5a4f3c', 'center', '700');
+      text(c, roomPuzzles.length ? `puzzles ${done}/${roomPuzzles.length}` : 'no locks here',
+        x + 94, y + 50, 15, done === roomPuzzles.length && roomPuzzles.length ? '#a8e08a' : '#cbbd9c', 'center');
+      text(c, S.litLanterns.includes(room.id) ? '🏮 lantern lit' : 'lantern dark',
+        x + 94, y + 74, 13.5, S.litLanterns.includes(room.id) ? '#ffd977' : '#8a7c62', 'center');
+    });
+    const mins = Math.floor(elapsedMs() / 60000), secs = Math.floor(elapsedMs() / 1000) % 60;
+    text(c, `puzzles ${solvedCount()}/18 · keepsakes ${S.keepsakes.length}/12 · clues ${S.clues.length} · hints ${S.hintsTaken} · time ${mins}:${String(secs).padStart(2, '0')} · score ${finalScore()}`,
+      640, 572, 17.5, '#f2e4c4', 'center', '700');
   } else if (m.kind === 'hint') {
     const puzzle = PUZZLES.find((p) => p.id === m.puzzleId);
     panel(c, helpers, '💡 A Hint, at a Price', puzzle ? puzzle.title : 'No puzzle here');
@@ -133,16 +152,16 @@ export function drawModal(c, hit, helpers) {
         `Reveal tier ${tier + 1} (−35 pts)`, true, 20);
     }
   } else if (m.kind === 'medals') {
-    panel(c, helpers, '🏅 Medals of the House', 'Eight small honours for one long night.');
+    panel(c, helpers, '🏅 Medals of the House', 'Ten small honours for one long night.');
     const earned = earnedMedals();
     MEDALS.forEach((medal, i) => {
-      const x = 345 + (i % 2) * 305, y = 222 + Math.floor(i / 2) * 96;
+      const x = 345 + (i % 2) * 305, y = 214 + Math.floor(i / 2) * 80;
       const got = earned[medal.id];
-      c.fillStyle = got ? '#4a3a14' : '#211a12'; rr(c, x, y, 290, 84, 12); c.fill();
-      c.strokeStyle = got ? '#ffd977' : 'rgba(201,162,77,.45)'; c.lineWidth = 2; rr(c, x, y, 290, 84, 12); c.stroke();
-      text(c, got ? '🏅' : '○', x + 34, y + 42, 30, '#ffd977', 'center');
-      text(c, medal.name, x + 66, y + 28, 18, got ? '#ffe9b8' : '#8a7c62', 'left', '700');
-      text(c, medal.how, x + 66, y + 56, 14.5, '#cbbd9c', 'left');
+      c.fillStyle = got ? '#4a3a14' : '#211a12'; rr(c, x, y, 290, 70, 12); c.fill();
+      c.strokeStyle = got ? '#ffd977' : 'rgba(201,162,77,.45)'; c.lineWidth = 2; rr(c, x, y, 290, 70, 12); c.stroke();
+      text(c, got ? '🏅' : '○', x + 34, y + 36, 28, '#ffd977', 'center');
+      text(c, medal.name, x + 66, y + 24, 17.5, got ? '#ffe9b8' : '#8a7c62', 'left', '700');
+      text(c, medal.how, x + 66, y + 48, 14, '#cbbd9c', 'left');
     });
   } else if (m.kind === 'choice') {
     panel(c, helpers, '🚪 The Gate Stands Open', 'Rain on one side, nine rooms of lamplight on the other. Choose.');
