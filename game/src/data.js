@@ -33,7 +33,8 @@ export const ITEMS = {
   blueprint: { name:'Blueprint Scrap',icon:'▦', blurb:'One quarter of a mechanism drawing.' },
 };
 
-// Eighteen solvable puzzles (two are optional side puzzles). hints escalate: nudge, method, answer.
+// Twenty solvable puzzles (four are optional side puzzles, listed last so
+// room hints point at the main locks first). hints escalate: nudge, method, answer.
 export const PUZZLES = [
   { id:'drain', room:'hall', title:'The Drain Grate',
     hints:['Something glints below the grate, out of finger reach.',
@@ -107,6 +108,14 @@ export const PUZZLES = [
     hints:['Nine lanterns, nine rooms, one order the house remembers.',
            'Light them as the house was built: hall first, workshop last.',
            'Order: Hall, Study, Apothecary, Loft, Kitchen, Shrine, Cellar, Courtyard, Workshop.'] },
+  { id:'pans', room:'kitchen', title:'The Five Copper Pans',
+    hints:['Five copper pans hang over the stove, each a different size.',
+           'Grandmother rang them smallest to largest, like a scale climbing.',
+           'Tap the pans from the smallest to the largest.'] },
+  { id:'spools', room:'loft', title:'The Five Silk Spools',
+    hints:['Five silk spools on the loft rail, dyed five colours.',
+           'The rail is carved with the order: dawn to deep water.',
+           'Tap: red, orange, gold, green, blue.'] },
 ];
 
 export const KEEPSAKES = [
@@ -135,6 +144,8 @@ export const MEDALS = [
   { id:'ninelight', name:'Keeper of Nine Lights', how:'Light all nine lanterns' },
   { id:'cellarmaster', name:'Cellar Master', how:'Tap the five vintages oldest first' },
   { id:'gearkeeper', name:'Gear Keeper', how:'Wind the nine gears in building order' },
+  { id:'panringer', name:'Pan Ringer', how:'Ring the five copper pans smallest first' },
+  { id:'silkkeeper', name:'Silk Keeper', how:'Tap the five silk spools dawn to deep water' },
 ];
 
 export const CLUE_TEXT = {
@@ -150,4 +161,6 @@ export const CLUE_TEXT = {
   blueprintnote:'Blueprint scraps together show a door behind the study bookshelf, sealed with a jade stamp.',
   vintages:'Chalk by the jars: "Oldest first, or the wine sulks. 1958 was the year of the flood."',
   gearwall:'Scratched under the gear wall: "Wind them as the house was built, gate to workshop."',
+  pans:'Scratched on the pan rail: "Smallest first, and the kitchen sings in tune."',
+  spools:'Carved on the spool rail: "Dawn to deep water — red, orange, gold, green, blue."',
 };

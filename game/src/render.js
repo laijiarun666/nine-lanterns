@@ -224,6 +224,30 @@ function paintHall(c, now) {
   c.strokeStyle = '#c9a24d'; c.lineWidth = 2; rr(c, 520, 78, 240, 40, 5); c.stroke();
   text(c, '三鎖 · 一鑰 · 九燈', 640, 99, 24, '#e8c584', 'center', '700');
   hit(520, 78, 240, 40, 'plaque', 'Read the gate plaque');
+  // red couplets flanking the gate, gold characters on wet paper
+  for (const [bx, chars] of [[452, '雨夜歸人'], [792, '燈火候門']]) {
+    const bg = c.createLinearGradient(bx, 140, bx + 38, 140);
+    bg.addColorStop(0, '#7e241c'); bg.addColorStop(0.5, '#a83226'); bg.addColorStop(1, '#6e1f18');
+    c.fillStyle = bg; rr(c, bx, 140, 38, 308, 4); c.fill();
+    c.strokeStyle = 'rgba(217,180,91,.8)'; c.lineWidth = 2; rr(c, bx, 140, 38, 308, 4); c.stroke();
+    chars.split('').forEach((ch, i) => {
+      text(c, ch, bx + 19, 182 + i * 72, 27, '#f2d492', 'center', '700');
+    });
+  }
+  // brass gate studs in rows, catching the lantern light
+  for (const sy of [168, 262, 398, 452]) {
+    for (let i = 0; i < 6; i++) {
+      const sx = 532 + i * 43;
+      const sg = c.createRadialGradient(sx - 3, sy - 3, 1, sx, sy, 10);
+      sg.addColorStop(0, '#ffe9b0'); sg.addColorStop(0.6, '#c9a24d'); sg.addColorStop(1, '#6e5226');
+      c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 9, 0, 7); c.fill();
+    }
+  }
+  // worn stone threshold steps, wet sheen on the edges
+  c.fillStyle = '#3d4148'; rr(c, 484, 518, 312, 16, 3); c.fill();
+  c.fillStyle = '#2e3238'; rr(c, 462, 536, 356, 15, 3); c.fill();
+  c.fillStyle = 'rgba(200,220,245,.35)';
+  c.fillRect(484, 518, 312, 2.5); c.fillRect(462, 536, 356, 2.5);
   // porcelain umbrella stand: folded oil-paper umbrellas with curved handles
   const umb = [['#8a3b2e', 138, 322], ['#33526b', 166, 306], ['#4a6741', 194, 330]];
   for (const [col, ux, uy] of umb) {
@@ -270,8 +294,26 @@ function paintHall(c, now) {
   c.strokeStyle = '#9c3a34'; c.lineWidth = 9;
   c.beginPath(); c.moveTo(1102, 330); c.quadraticCurveTo(1114, 392, 1106, 440); c.stroke();
   hit(1060, 282, 122, 275, 'coat', 'Grandfather\'s coat');
-  // drain grate in the floor
+  // puddles mirroring the lanterns, rain rings spreading
+  for (const px of [360, 920]) {
+    const pg = c.createRadialGradient(px, 592, 6, px, 592, 118);
+    pg.addColorStop(0, 'rgba(255,176,66,.42)'); pg.addColorStop(0.55, 'rgba(120,90,60,.22)');
+    pg.addColorStop(1, 'rgba(20,26,36,0)');
+    c.fillStyle = pg; c.beginPath(); c.ellipse(px, 592, 118, 19, 0, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(210,228,250,.5)'; c.lineWidth = 1.6;
+    for (let i = 0; i < 3; i++) {
+      const phase = ((now / 1400) + i / 3 + px / 900) % 1;
+      c.save(); c.globalAlpha = 0.55 * (1 - phase);
+      c.beginPath(); c.ellipse(px - 40 + i * 42, 590 + (i % 2) * 7,
+        8 + phase * 30, 2.5 + phase * 6, 0, 0, 7); c.stroke(); c.restore();
+    }
+  }
+  // drain grate in the floor, stone rim worn smooth
+  c.strokeStyle = '#4a4f57'; c.lineWidth = 7;
+  c.beginPath(); c.ellipse(640, 590, 126, 33, 0, 0, 7); c.stroke();
   c.fillStyle = '#10151c'; c.beginPath(); c.ellipse(640, 590, 120, 30, 0, 0, 7); c.fill();
+  c.fillStyle = 'rgba(150,190,230,.20)';
+  c.beginPath(); c.ellipse(640, 584, 104, 17, 0, 0, 7); c.fill();
   c.strokeStyle = '#5a6a7a'; c.lineWidth = 4;
   for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(640 + i * 24, 566); c.lineTo(640 + i * 24, 614); c.stroke(); }
   if (!S.solved.drain) glow(c, 655, 592, 34, 'rgba(200,225,255,0.95)', 0.8);
@@ -390,6 +432,24 @@ function paintLoft(c, now) {
   if (S.solved.mirror) { glow(c, 740, 470, 80, 'rgba(255,230,170,0.9)', 0.75);
     text(c, '✦ something glints', 740, 440, 17, '#ffeec2', 'center'); }
   hit(660, 420, 160, 110, 'mirrorcorner', 'Dark corner of the screen');
+  // five silk spools on a carved rail: dawn to deep water
+  c.fillStyle = '#2a1a0a'; c.fillRect(300, 158, 300, 10);
+  const spoolCols = ['#c33d2e', '#d9a441', '#33526b', '#e07a2e', '#4a7a3a'];
+  spoolCols.forEach((col, i) => {
+    const sx = 332 + i * 60, tapped = (S.flags.spoolSeq || []).includes(i);
+    c.strokeStyle = '#6e5226'; c.lineWidth = 2.5;
+    c.beginPath(); c.moveTo(sx, 168); c.lineTo(sx, 188); c.stroke();
+    c.fillStyle = '#8a6a3a'; rr(c, sx - 17, 188, 34, 8, 3); c.fill(); rr(c, sx - 17, 240, 34, 8, 3); c.fill();
+    c.fillStyle = col; rr(c, sx - 15, 196, 30, 44, 6); c.fill();
+    c.fillStyle = 'rgba(255,244,220,.35)'; c.fillRect(sx - 5, 198, 7, 40);
+    c.strokeStyle = tapped ? '#ffd977' : 'rgba(0,0,0,.35)'; c.lineWidth = tapped ? 3 : 1.5;
+    for (let wline = 0; wline < 4; wline++) {
+      c.beginPath(); c.moveTo(sx - 15, 204 + wline * 10); c.lineTo(sx + 15, 200 + wline * 10); c.stroke();
+    }
+    hit(sx - 26, 182, 52, 72, `spool:${i}`, 'Silk spool — tap dawn to deep water');
+  });
+  text(c, S.solved.spools ? 'dawn to deep water ✓' : '絲 five silk spools', 450, 138, 17, '#f2d8e4', 'center', '700');
+  hit(300, 120, 300, 40, 'spools', 'Carved spool rail');
   // folding screen
   for (let i = 0; i < 3; i++) {
     c.fillStyle = ['#3a2c3e', '#44334a', '#382a40'][i];
@@ -472,6 +532,24 @@ function paintKitchen(c, now) {
   c.fillStyle = '#4a7a9c'; c.beginPath(); c.ellipse(210, 415, 52, 15, 0, 0, 7); c.fill();
   text(c, '水', 210, 485, 40, 'rgba(220,240,255,.85)', 'center', '700');
   hit(125, 395, 170, 175, 'waterjar', 'Water jar');
+  // five copper pans on a rail, smallest to largest is the tune
+  c.fillStyle = '#2a1a0a'; c.fillRect(726, 128, 330, 10);
+  const panRadii = [34, 48, 24, 41, 29];
+  panRadii.forEach((pr, i) => {
+    const px = 762 + i * 66, py = 196, tapped = (S.flags.panSeq || []).includes(i);
+    c.strokeStyle = '#6e5226'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(px, 138); c.lineTo(px, py - pr); c.stroke();
+    const pg = c.createRadialGradient(px - pr * 0.35, py - pr * 0.35, 3, px, py, pr);
+    pg.addColorStop(0, '#f0b98a'); pg.addColorStop(0.55, '#c47a3d'); pg.addColorStop(1, '#7a4416');
+    c.fillStyle = pg; c.beginPath(); c.arc(px, py, pr, 0, 7); c.fill();
+    c.strokeStyle = tapped ? '#ffd977' : 'rgba(60,30,8,.7)'; c.lineWidth = tapped ? 3.5 : 2;
+    c.beginPath(); c.arc(px, py, pr - 3, 0, 7); c.stroke();
+    c.beginPath(); c.arc(px, py, pr * 0.55, 0, 7); c.stroke();
+    hit(px - pr - 6, py - pr - 6, (pr + 6) * 2, (pr + 6) * 2,
+      `pan:${i}`, 'Copper pan — ring smallest first');
+  });
+  text(c, S.solved.pans ? 'five pans in tune ✓' : '鍋 five copper pans', 891, 108, 17, '#ffd9b0', 'center', '700');
+  hit(726, 92, 330, 36, 'pans', 'Scratched pan rail');
   // hanging ladles, chili strings
   for (let i = 0; i < 5; i++) {
     c.strokeStyle = '#6e5226'; c.lineWidth = 2;
@@ -727,7 +805,7 @@ function paintTopBar(c) {
   c.fillStyle = '#c9a24d'; c.fillRect(0, 43, W, 1.5);
   const meta = roomMeta(S.room);
   text(c, `🏮 ${meta.name} ${meta.cn}`, 18, 23, 19, '#f2e4c4', 'left', '700');
-  text(c, `puzzles ${solvedCount()}/18 · keepsakes ${S.keepsakes.length}/12 · blueprints ${S.blueprints}/4`,
+  text(c, `puzzles ${solvedCount()}/20 · keepsakes ${S.keepsakes.length}/12 · blueprints ${S.blueprints}/4`,
     330, 23, 16, '#cbbd9c');
   text(c, `⏳ ${fmtTime(elapsedMs())}`, 758, 23, 17, '#e8dcc2', 'center');
   const buttons = [['map', '🗺 Map', 58], ['clues', '📓 Clues', 64], ['ledger', '📒 Ledger', 72],
@@ -828,7 +906,7 @@ function paintTitle(c, now, hasSave) {
   paintLantern(c, 980, 250, 1.5, true, '燈', now + 400);
   text(c, 'NINE LANTERNS', 640, 205, 84, '#ffe9b8', 'center', '700');
   text(c, '九 燈 · an escape in the rain', 640, 268, 30, '#e8c584', 'center');
-  text(c, '9 rooms · 18 puzzles · 12 keepsakes · 10 medals · 3 endings', 640, 322, 24, '#f2e4c4', 'center');
+  text(c, '9 rooms · 20 puzzles · 12 keepsakes · 12 medals · 3 endings', 640, 322, 24, '#f2e4c4', 'center');
   text(c, 'Grandfather\'s house has locked you in. Relight it before the last lantern drowns.', 640, 360, 20, '#cbbd9c', 'center');
   const opts = hasSave
     ? [['continue', '▶  Continue the night'], ['new', '☔  Start a new night']]
@@ -859,7 +937,7 @@ function paintEnding(c, now, score, rank, medals) {
   text(c, title, 640, 150, 58, '#ffe9b8', 'center', '700');
   text(c, body, 640, 212, 20, '#e8dcc2', 'center');
   const lines = [
-    `Puzzles solved  ${solvedCount()} / 18`,
+    `Puzzles solved  ${solvedCount()} / 20`,
     `Keepsakes  ${S.keepsakes.length} / 12      Clues read  ${S.clues.length}`,
     `Lanterns lit  ${S.litLanterns.length} / 9      Hints taken  ${S.hintsTaken}`,
     `Time  ${fmtTime(elapsedMs())}      Score  ${score}`,
@@ -867,7 +945,7 @@ function paintEnding(c, now, score, rank, medals) {
   ];
   lines.forEach((line, i) => text(c, line, 640, 282 + i * 42, 23, '#f2e4c4', 'center'));
   const earned = Object.entries(medals).filter(([, v]) => v).map(([k]) => k);
-  text(c, `🏅 medals earned: ${earned.length} / 10`, 640, 512, 21, '#ffd977', 'center', '700');
+  text(c, `🏅 medals earned: ${earned.length} / 12`, 640, 512, 21, '#ffd977', 'center', '700');
   c.fillStyle = 'rgba(70,48,18,.94)'; rr(c, 490, 556, 300, 56, 14); c.fill();
   c.strokeStyle = '#ffd977'; c.lineWidth = 2.4; rr(c, 490, 556, 300, 56, 14); c.stroke();
   text(c, '☔  Play another night', 640, 585, 23, '#ffe9b8', 'center', '700');

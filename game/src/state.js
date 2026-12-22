@@ -107,6 +107,8 @@ export function earnedMedals() {
     ninelight: S.litLanterns.length >= 9,
     cellarmaster: !!S.solved.vintages,
     gearkeeper: !!S.solved.gears,
+    panringer: !!S.solved.pans,
+    silkkeeper: !!S.solved.spools,
   };
 }
 

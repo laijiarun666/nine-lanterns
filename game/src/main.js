@@ -217,6 +217,37 @@ function clickHotspot(id) {
     } else { clickSound(); say(`${ROOMS[i].name} gear catches (${seq.length}/9).`); }
     saveGame(); return;
   }
+  if (kind === 'pan') {
+    const i = Number(arg);
+    if (S.solved.pans) { say('The pans hum in tune over the stove.'); return; }
+    const order = [2, 4, 0, 3, 1]; // pan radii smallest to largest
+    S.flags.panSeq = [...(S.flags.panSeq || []), i];
+    const seq = S.flags.panSeq;
+    if (order[seq.length - 1] !== i) {
+      S.flags.panSeq = []; failSound();
+      say('A flat clang. Smallest first, and the kitchen sings in tune.');
+    } else if (seq.length === 5) {
+      solvePuzzle('pans'); unlockSound(); learnClue('pans');
+      say('Small to large, five notes climb — grandmother\'s kitchen scale. 🍳');
+    } else { bellSound(seq.length + 2); say(`Pan ${seq.length} of 5 rings true.`); }
+    saveGame(); return;
+  }
+  if (kind === 'spool') {
+    const i = Number(arg);
+    const NAMES = ['red', 'gold', 'blue', 'orange', 'green'];
+    if (S.solved.spools) { say(`The ${NAMES[i]} silk rests in its place in the row.`); return; }
+    const order = [0, 3, 1, 4, 2]; // red, orange, gold, green, blue
+    S.flags.spoolSeq = [...(S.flags.spoolSeq || []), i];
+    const seq = S.flags.spoolSeq;
+    if (order[seq.length - 1] !== i) {
+      S.flags.spoolSeq = []; failSound();
+      say('The threads tangle. Dawn to deep water, as the rail is carved.');
+    } else if (seq.length === 5) {
+      solvePuzzle('spools'); unlockSound(); learnClue('spools');
+      say('Red to blue, dawn to deep water. The loom sighs, satisfied. 🧵');
+    } else { clickSound(); say(`${NAMES[i]} thread laid true (${seq.length}/5).`); }
+    saveGame(); return;
+  }
   if (kind === 'lantern') {
     const roomId = arg;
     if (S.litLanterns.includes(roomId)) { say('That lantern burns steady against the rain.'); return; }
@@ -373,6 +404,10 @@ function clickHotspot(id) {
       say('Beam carving: "Light the house as it was built, hall to workshop, or not at all." 📓'); break;
     case 'gears':
       learnClue('gearwall'); say('Scratched below: "Wind them as the house was built." 📓'); break;
+    case 'pans':
+      learnClue('pans'); say('Scratched on the rail: "Smallest first, and the kitchen sings." 📓'); break;
+    case 'spools':
+      learnClue('spools'); say('Carved on the rail: "Dawn to deep water — red, orange, gold, green, blue." 📓'); break;
     case 'workbench':
       say('Half-built wonders: a tea-pouring arm, a self-rocking cradle, a smaller house.'); break;
     case 'workshopnote':
@@ -500,7 +535,8 @@ function applyShotPreset(n) {
     S.litLanterns = ROOMS.map((r) => r.id);
     S.solved = { drain: true, studydoor: true, books: true, abacus: true, safe: true,
       drawers: true, scale: true, mirror: true, stitch: true, stove: true, steam: true,
-      tablets: true, bells: true, pulley: true, river: true, vintages: true, gears: true, lanterns: true };
+      tablets: true, bells: true, pulley: true, river: true, vintages: true, gears: true,
+      lanterns: true, pans: true, spools: true };
     S.flags.workshopOpen = true; S.flags.craneTaken = true;
     S.keepsakes = KEEPSAKES.slice(0, 10).map((k) => k.id);
     S.blueprints = 4; S.elapsedBefore = 1908000; S.hintsTaken = 3;

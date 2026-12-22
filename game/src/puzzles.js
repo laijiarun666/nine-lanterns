@@ -55,6 +55,23 @@ export function drawModal(c, hit, helpers) {
     // brass dial face behind the wheels
     c.fillStyle = '#241c12'; c.beginPath(); c.arc(640, 387, 168, 0, 7); c.fill();
     c.strokeStyle = '#d9b45b'; c.lineWidth = 5; c.beginPath(); c.arc(640, 387, 168, 0, 7); c.stroke();
+    c.strokeStyle = 'rgba(217,180,91,.55)'; c.lineWidth = 2;
+    c.beginPath(); c.arc(640, 387, 150, 0, 7); c.stroke();
+    for (let i = 0; i < 20; i++) {
+      const a = (i / 20) * Math.PI * 2 - Math.PI / 2;
+      const inner = i % 2 ? 140 : 132;
+      c.beginPath();
+      c.moveTo(640 + Math.cos(a) * inner, 387 + Math.sin(a) * inner);
+      c.lineTo(640 + Math.cos(a) * 148, 387 + Math.sin(a) * 148);
+      c.stroke();
+      if (i % 2 === 0) text(c, String(i / 2), 640 + Math.cos(a) * 118, 387 + Math.sin(a) * 118,
+        17, 'rgba(232,197,132,.85)', 'center', '700');
+    }
+    for (const [rx, ry] of [[352, 152], [352, 592], [928, 592]]) {
+      const rg = c.createRadialGradient(rx - 3, ry - 3, 1, rx, ry, 11);
+      rg.addColorStop(0, '#ffe9b0'); rg.addColorStop(1, '#6e5226');
+      c.fillStyle = rg; c.beginPath(); c.arc(rx, ry, 10, 0, 7); c.fill();
+    }
     digitColumns(c, hit, helpers, m.values, 'dial', ['first', 'second', 'third']);
     button(c, hit, helpers, 520, 540, 240, 58, 'dial:try', '⚙ Try the handle', true, 22);
   } else if (m.kind === 'abacus') {
@@ -130,7 +147,7 @@ export function drawModal(c, hit, helpers) {
         x + 94, y + 74, 13.5, S.litLanterns.includes(room.id) ? '#ffd977' : '#8a7c62', 'center');
     });
     const mins = Math.floor(elapsedMs() / 60000), secs = Math.floor(elapsedMs() / 1000) % 60;
-    text(c, `puzzles ${solvedCount()}/18 · keepsakes ${S.keepsakes.length}/12 · clues ${S.clues.length} · hints ${S.hintsTaken} · time ${mins}:${String(secs).padStart(2, '0')} · score ${finalScore()}`,
+    text(c, `puzzles ${solvedCount()}/20 · keepsakes ${S.keepsakes.length}/12 · clues ${S.clues.length} · hints ${S.hintsTaken} · time ${mins}:${String(secs).padStart(2, '0')} · score ${finalScore()}`,
       640, 572, 17.5, '#f2e4c4', 'center', '700');
   } else if (m.kind === 'hint') {
     const puzzle = PUZZLES.find((p) => p.id === m.puzzleId);
@@ -152,16 +169,16 @@ export function drawModal(c, hit, helpers) {
         `Reveal tier ${tier + 1} (−35 pts)`, true, 20);
     }
   } else if (m.kind === 'medals') {
-    panel(c, helpers, '🏅 Medals of the House', 'Ten small honours for one long night.');
+    panel(c, helpers, '🏅 Medals of the House', 'Twelve small honours for one long night.');
     const earned = earnedMedals();
     MEDALS.forEach((medal, i) => {
-      const x = 345 + (i % 2) * 305, y = 214 + Math.floor(i / 2) * 80;
+      const x = 345 + (i % 2) * 305, y = 206 + Math.floor(i / 2) * 66;
       const got = earned[medal.id];
-      c.fillStyle = got ? '#4a3a14' : '#211a12'; rr(c, x, y, 290, 70, 12); c.fill();
-      c.strokeStyle = got ? '#ffd977' : 'rgba(201,162,77,.45)'; c.lineWidth = 2; rr(c, x, y, 290, 70, 12); c.stroke();
-      text(c, got ? '🏅' : '○', x + 34, y + 36, 28, '#ffd977', 'center');
-      text(c, medal.name, x + 66, y + 24, 17.5, got ? '#ffe9b8' : '#8a7c62', 'left', '700');
-      text(c, medal.how, x + 66, y + 48, 14, '#cbbd9c', 'left');
+      c.fillStyle = got ? '#4a3a14' : '#211a12'; rr(c, x, y, 290, 58, 12); c.fill();
+      c.strokeStyle = got ? '#ffd977' : 'rgba(201,162,77,.45)'; c.lineWidth = 2; rr(c, x, y, 290, 58, 12); c.stroke();
+      text(c, got ? '🏅' : '○', x + 34, y + 30, 26, '#ffd977', 'center');
+      text(c, medal.name, x + 66, y + 20, 17.5, got ? '#ffe9b8' : '#8a7c62', 'left', '700');
+      text(c, medal.how, x + 66, y + 42, 13.5, '#cbbd9c', 'left');
     });
   } else if (m.kind === 'choice') {
     panel(c, helpers, '🚪 The Gate Stands Open', 'Rain on one side, nine rooms of lamplight on the other. Choose.');
